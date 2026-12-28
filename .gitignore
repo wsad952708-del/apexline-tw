@@ -1,0 +1,8 @@
+# Keep heavy raw source stills & original unsplit Flow MP4s local
+assets_raw/
+flow_videos/
+preview_sheets/
+preview_sheets_v2/
+upload_to_flow/
+.DS_Store
+Thumbs.db

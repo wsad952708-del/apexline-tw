@@ -1,0 +1,210 @@
+{
+  "version": 5,
+  "main": {
+    "desktop": {
+      "dir": "media/atlas/main_d",
+      "frames": 240,
+      "sheets": 30,
+      "cols": 2,
+      "rows": 4,
+      "tileW": 800,
+      "tileH": 450,
+      "kb": 7299
+    },
+    "mobile": {
+      "dir": "media/atlas/main_m",
+      "frames": 200,
+      "sheets": 10,
+      "cols": 4,
+      "rows": 5,
+      "tileW": 448,
+      "tileH": 252,
+      "kb": 2116
+    }
+  },
+  "smokeMobile": {
+    "dir": "media/atlas/smoke_m",
+    "frames": 32,
+    "sheets": 2,
+    "cols": 4,
+    "rows": 4,
+    "tileW": 448,
+    "tileH": 252,
+    "kb": 450
+  },
+  "car360": {
+    "desktop": [
+      {
+        "dir": "media/atlas/car360_0_d",
+        "frames": 56,
+        "sheets": 7,
+        "cols": 2,
+        "rows": 4,
+        "tileW": 800,
+        "tileH": 450,
+        "kb": 1719
+      },
+      {
+        "dir": "media/atlas/car360_1_d",
+        "frames": 56,
+        "sheets": 7,
+        "cols": 2,
+        "rows": 4,
+        "tileW": 800,
+        "tileH": 450,
+        "kb": 1377
+      },
+      {
+        "dir": "media/atlas/car360_2_d",
+        "frames": 56,
+        "sheets": 7,
+        "cols": 2,
+        "rows": 4,
+        "tileW": 800,
+        "tileH": 450,
+        "kb": 1436
+      },
+      {
+        "dir": "media/atlas/car360_3_d",
+        "frames": 56,
+        "sheets": 7,
+        "cols": 2,
+        "rows": 4,
+        "tileW": 800,
+        "tileH": 450,
+        "kb": 1497
+      }
+    ],
+    "mobile": [
+      {
+        "dir": "media/atlas/car360_0_m",
+        "frames": 40,
+        "sheets": 2,
+        "cols": 4,
+        "rows": 5,
+        "tileW": 448,
+        "tileH": 252,
+        "kb": 427
+      },
+      {
+        "dir": "media/atlas/car360_1_m",
+        "frames": 40,
+        "sheets": 2,
+        "cols": 4,
+        "rows": 5,
+        "tileW": 448,
+        "tileH": 252,
+        "kb": 361
+      },
+      {
+        "dir": "media/atlas/car360_2_m",
+        "frames": 40,
+        "sheets": 2,
+        "cols": 4,
+        "rows": 5,
+        "tileW": 448,
+        "tileH": 252,
+        "kb": 375
+      },
+      {
+        "dir": "media/atlas/car360_3_m",
+        "frames": 40,
+        "sheets": 2,
+        "cols": 4,
+        "rows": 5,
+        "tileW": 448,
+        "tileH": 252,
+        "kb": 412
+      }
+    ]
+  },
+  "bike360": {
+    "desktop": [
+      {
+        "dir": "media/atlas/bike360_0_d",
+        "frames": 56,
+        "sheets": 7,
+        "cols": 2,
+        "rows": 4,
+        "tileW": 800,
+        "tileH": 450,
+        "kb": 1687
+      },
+      {
+        "dir": "media/atlas/bike360_1_d",
+        "frames": 56,
+        "sheets": 7,
+        "cols": 2,
+        "rows": 4,
+        "tileW": 800,
+        "tileH": 450,
+        "kb": 1689
+      },
+      {
+        "dir": "media/atlas/bike360_2_d",
+        "frames": 56,
+        "sheets": 7,
+        "cols": 2,
+        "rows": 4,
+        "tileW": 800,
+        "tileH": 450,
+        "kb": 1660
+      },
+      {
+        "dir": "media/atlas/bike360_3_d",
+        "frames": 56,
+        "sheets": 7,
+        "cols": 2,
+        "rows": 4,
+        "tileW": 800,
+        "tileH": 450,
+        "kb": 1743
+      }
+    ],
+    "mobile": [
+      {
+        "dir": "media/atlas/bike360_0_m",
+        "frames": 40,
+        "sheets": 2,
+        "cols": 4,
+        "rows": 5,
+        "tileW": 448,
+        "tileH": 252,
+        "kb": 430
+      },
+      {
+        "dir": "media/atlas/bike360_1_m",
+        "frames": 40,
+        "sheets": 2,
+        "cols": 4,
+        "rows": 5,
+        "tileW": 448,
+        "tileH": 252,
+        "kb": 443
+      },
+      {
+        "dir": "media/atlas/bike360_2_m",
+        "frames": 40,
+        "sheets": 2,
+        "cols": 4,
+        "rows": 5,
+        "tileW": 448,
+        "tileH": 252,
+        "kb": 433
+      },
+      {
+        "dir": "media/atlas/bike360_3_m",
+        "frames": 40,
+        "sheets": 2,
+        "cols": 4,
+        "rows": 5,
+        "tileW": 448,
+        "tileH": 252,
+        "kb": 447
+      }
+    ]
+  },
+  "hasSmokeVideo": true,
+  "smokeVideoMp4": "media/video/hero_smoke.mp4",
+  "smokeVideoWebm": "media/video/hero_smoke.webm"
+}

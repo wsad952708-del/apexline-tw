@@ -1,0 +1,1026 @@
+/* =====================================================================
+ * APEXLINE v5 — iOS Safari 100%-Safe Full-Bleed Desktop & Mobile CSS
+ * ZERO mask-image on mobile (fixes iOS WebKit blank transformed canvas!)
+ * ===================================================================== */
+
+:root {
+  --ground: #05070c;
+  --ink: #eef3ff;
+  --soft: #b9c6de;
+  --surface: #131b2e;
+  --surface-hi: #1c2740;
+  --light-ink: #0a1430;
+  --focus: #7fb0ff;
+  --line-green: #06c755;
+  --line-green-hi: #14db66;
+  --cut: 14px;
+  --bx: 0px;
+  --m: calc(var(--bx) + clamp(18px, 3.4vw, 60px));
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  background: var(--ground);
+  color: var(--ink);
+  font-family: 'Archivo', 'Noto Sans TC', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(238, 243, 255, 0.22) #05070c;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #05070c;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(238, 243, 255, 0.22);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(238, 243, 255, 0.45);
+}
+
+body {
+  background: var(--ground);
+  color: var(--ink);
+  min-height: 100lvh;
+  overflow-x: hidden;
+}
+
+html.lock,
+html.lock body {
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+/* 100lvh probe prevents iOS/Android address-bar height jump */
+#probe {
+  position: fixed;
+  inset: 0 auto auto 0;
+  width: 1px;
+  height: 100lvh;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* Invisible scroll track driving the single-viewport stage */
+#track {
+  position: relative;
+  width: 1px;
+  height: calc(4048px + 100lvh);
+  pointer-events: none;
+}
+
+/* Fixed full-viewport stage wrapper */
+#view {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100lvh;
+  overflow: hidden;
+  background: var(--ground);
+  z-index: 1;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: pan-y;
+}
+
+.wide #view {
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    transparent var(--bx),
+    #000 calc(var(--bx) + 140px),
+    #000 calc(100% - var(--bx) - 140px),
+    transparent calc(100% - var(--bx))
+  );
+  mask-image: linear-gradient(
+    90deg,
+    transparent var(--bx),
+    #000 calc(var(--bx) + 140px),
+    #000 calc(100% - var(--bx) - 140px),
+    transparent calc(100% - var(--bx))
+  );
+}
+
+.lock #view {
+  touch-action: none;
+  cursor: grab;
+}
+
+.lock #view.drag {
+  cursor: grabbing;
+}
+
+/* Mobile steel-truss ceiling plate (only fades in on Wrap / End / Bay where it matches 1:1) */
+#pl-ceil {
+  display: none;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 30lvh;
+  object-fit: cover;
+  object-position: center bottom;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 1;
+  transition: opacity 0.3s ease;
+}
+
+.tall #pl-ceil {
+  display: block;
+}
+
+.tall #pl-ceil.on {
+  opacity: 0.9;
+}
+
+/* Camera-transformed stage (1920x1080 desktop / 1280x720 mobile) */
+#stage {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1920px;
+  height: 1080px;
+  transform-origin: 0 0;
+  will-change: transform;
+  z-index: 2;
+}
+
+.tall #stage {
+  width: 1280px;
+  height: 720px;
+}
+
+#fx {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--ground);
+}
+
+/* Plain CSS gradient blend on top/bottom edges of mobile #fx (100% iOS Safari safe, ZERO mask-image!) */
+#fx-edge {
+  display: none;
+  position: absolute;
+  inset: -2px;
+  z-index: 5;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    #05070c 0%,
+    rgba(5, 7, 12, 0.52) 7%,
+    rgba(5, 7, 12, 0) 19%,
+    rgba(5, 7, 12, 0) 80%,
+    rgba(5, 7, 12, 0.6) 92%,
+    #05070c 100%
+  );
+}
+
+.tall #fx-edge {
+  display: block;
+}
+
+/* Base Canvas + Media Layers inside #fx */
+#film,
+#lp-hero,
+.st-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+#film {
+  z-index: 1;
+}
+
+#lp-hero {
+  z-index: 2;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s linear;
+}
+
+#lp-hero.on {
+  opacity: 1;
+}
+
+.tall #lp-hero {
+  display: none;
+}
+
+.st-img {
+  z-index: 3;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s linear;
+}
+
+.st-img.on {
+  opacity: 1;
+}
+
+.st-img.now {
+  transition: none;
+}
+
+/* Full-Viewport Pure Luminous Ice-White Flash Layer */
+#flash {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(circle at 50% 44%, #ffffff 0%, #f2f7ff 46%, #dce9ff 100%);
+  will-change: opacity;
+}
+
+/* Light-sweep wipe bar for wrap swatch color swap */
+#bar {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 7%;
+  margin-left: -3.5%;
+  z-index: 6;
+  opacity: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    rgba(200, 222, 255, 0) 0%,
+    rgba(220, 236, 255, 0.8) 50%,
+    rgba(200, 222, 255, 0) 100%
+  );
+}
+
+/* Readability scrims (desktop left / mobile bottom) */
+#shadeL,
+#shadeB {
+  position: fixed;
+  pointer-events: none;
+  z-index: 10;
+  opacity: 0;
+  will-change: opacity;
+}
+
+#shadeL {
+  inset: 0 auto 0 0;
+  width: 62vw;
+  background: linear-gradient(
+    90deg,
+    rgba(5, 7, 12, 0.92) 0%,
+    rgba(5, 7, 12, 0.68) 46%,
+    rgba(5, 7, 12, 0) 100%
+  );
+}
+
+#shadeB {
+  display: none;
+  inset: auto 0 0 0;
+  height: 52lvh;
+  background: linear-gradient(
+    0deg,
+    rgba(5, 7, 12, 0.97) 0%,
+    rgba(5, 7, 12, 0.86) 40%,
+    rgba(5, 7, 12, 0.45) 72%,
+    rgba(5, 7, 12, 0) 100%
+  );
+}
+
+.tall #shadeL {
+  display: none;
+}
+
+.tall #shadeB {
+  display: block;
+}
+
+/* Fixed Navigation Header */
+#nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: max(env(safe-area-inset-top, 0px), clamp(14px, 1.8vw, 26px)) var(--m) clamp(12px, 1.4vw, 20px);
+  transition: opacity 0.24s var(--ease), transform 0.24s var(--ease);
+}
+
+.lock #nav {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-10px);
+}
+
+.mark {
+  font-family: 'Archivo', sans-serif;
+  font-weight: 800;
+  font-stretch: 122%;
+  letter-spacing: 0.14em;
+  font-size: clamp(15px, 1.25vw, 20px);
+  color: var(--ink);
+  text-shadow: 0 1px 14px rgba(5, 7, 12, 0.78);
+  transition: color 0.2s ease, text-shadow 0.2s ease;
+}
+
+#nav.light-mode .mark,
+#nav.light-mode a.l {
+  color: var(--light-ink);
+  text-shadow: none;
+}
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: clamp(16px, 2.4vw, 40px);
+}
+
+#nav a.l {
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  opacity: 0.9;
+  text-shadow: 0 1px 14px rgba(5, 7, 12, 0.82);
+  transition: opacity 0.16s ease, color 0.2s ease, text-shadow 0.2s ease;
+}
+
+#nav a.l:hover {
+  opacity: 1;
+  text-decoration: underline;
+  text-underline-offset: 0.34em;
+}
+
+/* Signature 45° Chamfered Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55em;
+  background: var(--ink);
+  color: var(--ground);
+  font-weight: 700;
+  font-size: 16px;
+  letter-spacing: 0.02em;
+  padding: 0.92em 1.55em;
+  clip-path: polygon(
+    var(--cut) 0,
+    100% 0,
+    100% calc(100% - var(--cut)),
+    calc(100% - var(--cut)) 100%,
+    0 100%,
+    0 var(--cut)
+  );
+  transition: background-color 0.16s var(--ease), transform 0.16s var(--ease), color 0.16s var(--ease);
+  white-space: nowrap;
+}
+
+.btn:hover {
+  background: #ffffff;
+  transform: translateY(-2px);
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn.s {
+  font-size: 14px;
+  padding: 0.72em 1.25em;
+  --cut: 11px;
+}
+
+.btn.big {
+  font-size: clamp(16px, 1.25vw, 19px);
+  padding: 1em 1.85em;
+}
+
+.btn.line-cta {
+  background: var(--line-green);
+  color: #03150a;
+}
+
+.btn.line-cta:hover {
+  background: var(--line-green-hi);
+}
+
+.btn.phone-cta {
+  background: var(--ink);
+  color: var(--ground);
+}
+
+.btn.ghost-cta {
+  background: rgba(19, 27, 46, 0.86);
+  color: var(--ink);
+}
+
+.btn.ghost-cta:hover {
+  background: var(--surface-hi);
+  color: #ffffff;
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  padding: 0.88em 0;
+  text-decoration: underline;
+  text-underline-offset: 0.34em;
+  text-decoration-thickness: 1.5px;
+  opacity: 0.92;
+  transition: opacity 0.16s ease, transform 0.16s var(--ease);
+}
+
+.link:hover {
+  opacity: 1;
+  transform: translateY(-1px);
+}
+
+/* 8 Fixed Scrollytelling Cue Overlays */
+main {
+  position: relative;
+  z-index: 20;
+}
+
+.cue {
+  position: fixed;
+  left: var(--m);
+  width: min(44vw, 680px);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  will-change: opacity, transform;
+}
+
+.cue.live {
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.lock .cue {
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+.cue[data-pos='mid'] {
+  top: 50%;
+  transform: translate3d(0, -50%, 0);
+}
+
+.cue[data-pos='top'] {
+  top: clamp(82px, 12vh, 142px);
+  left: 50%;
+  width: min(86vw, 960px);
+  margin-left: calc(min(86vw, 960px) / -2);
+  text-align: center;
+}
+
+.cue[data-pos='top'] p {
+  margin-inline: auto;
+}
+
+.cue h1 {
+  font-size: clamp(40px, 5.4vw, 96px);
+  font-weight: 900;
+  letter-spacing: -0.025em;
+  line-height: 1.06;
+  text-wrap: balance;
+  white-space: pre-line;
+}
+
+.cue h2 {
+  font-size: clamp(34px, 4.4vw, 76px);
+  font-weight: 900;
+  letter-spacing: -0.024em;
+  line-height: 1.08;
+  text-wrap: balance;
+  white-space: pre-line;
+}
+
+.cue p {
+  font-size: clamp(16px, 1.25vw, 20px);
+  font-weight: 400;
+  line-height: 1.65;
+  color: rgba(238, 243, 255, 0.88);
+  max-width: 30em;
+  margin-top: 1.05em;
+}
+
+#c-light {
+  left: var(--m);
+  right: var(--m);
+  width: auto;
+  text-align: center;
+}
+
+#c-light h2 {
+  color: var(--light-ink);
+  font-size: clamp(40px, 7.2vw, 132px);
+  letter-spacing: -0.03em;
+  line-height: 1.08;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 24px;
+  margin-top: 2em;
+}
+
+/* End Section Direct LINE / Phone CTA Block */
+.contact-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 440px;
+  margin-top: 1.6em;
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.contact-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 18px;
+  margin-top: 4px;
+  font-size: 14px;
+  color: var(--soft);
+}
+
+#demo {
+  display: block;
+  margin-top: 1.15em;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--soft);
+  opacity: 0.85;
+}
+
+/* Interactive Hotspots Overlay (#hots) */
+#hots {
+  position: fixed;
+  inset: 0;
+  z-index: 22;
+  pointer-events: none;
+}
+
+.lock #hots {
+  display: none;
+}
+
+.hot {
+  position: absolute;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 14px;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(10px);
+  transition: opacity 0.24s var(--ease), transform 0.24s var(--ease), visibility 0.24s;
+}
+
+.hot.on {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+#hmoto {
+  left: 11%;
+  top: 42%;
+  width: 26%;
+  height: 44%;
+}
+
+#hcoche {
+  left: 46%;
+  top: 38%;
+  width: 44%;
+  height: 48%;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--ink);
+  color: var(--ground);
+  font-size: clamp(14px, 1.05vw, 16px);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  padding: 0.72em 1.28em;
+  --cut: 11px;
+  clip-path: polygon(
+    var(--cut) 0,
+    100% 0,
+    100% calc(100% - var(--cut)),
+    calc(100% - var(--cut)) 100%,
+    0 100%,
+    0 var(--cut)
+  );
+  box-shadow: 0 12px 32px rgba(5, 7, 12, 0.55);
+  transition: transform 0.18s var(--ease), background-color 0.18s var(--ease);
+}
+
+.hot:hover .chip {
+  background: #ffffff;
+  transform: translateY(-6px);
+}
+
+.hot:active .chip {
+  transform: scale(0.96);
+}
+
+.chip-dot {
+  width: 8px;
+  height: 8px;
+  background: #16306e;
+  display: inline-block;
+}
+
+/* Interactive Wrap Bay Overlay (#bay + #out) */
+#out {
+  position: fixed;
+  left: var(--m);
+  top: max(env(safe-area-inset-top, 0px), clamp(22px, 3.6vh, 42px));
+  z-index: 32;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(-8px);
+  transition: opacity 0.24s var(--ease), transform 0.24s var(--ease), visibility 0.24s;
+}
+
+#out.on {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+#bay {
+  position: fixed;
+  left: var(--m);
+  right: var(--m);
+  bottom: max(env(safe-area-inset-bottom, 0px), clamp(22px, 4.2vh, 46px));
+  z-index: 26;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(16px);
+  transition: opacity 0.26s var(--ease), transform 0.26s var(--ease), visibility 0.26s;
+}
+
+#bay.on {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+#tip {
+  font-size: clamp(13px, 1vw, 15px);
+  font-weight: 500;
+  color: var(--soft);
+  letter-spacing: 0.04em;
+  margin-bottom: 6px;
+  text-shadow: 0 2px 18px rgba(5, 7, 12, 0.9);
+}
+
+#bay h2 {
+  font-size: clamp(20px, 1.65vw, 28px);
+  font-weight: 800;
+  letter-spacing: -0.015em;
+  text-shadow: 0 2px 24px rgba(5, 7, 12, 0.85);
+  margin-bottom: 16px;
+}
+
+#sw {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+#sw button {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(11, 16, 28, 0.88);
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 600;
+  padding: 0.52em 1.05em 0.52em 0.55em;
+  clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+  transition: background-color 0.16s var(--ease), color 0.16s var(--ease), transform 0.16s var(--ease);
+}
+
+#sw button:hover {
+  background: var(--surface-hi);
+  transform: translateY(-2px);
+}
+
+#sw button[aria-pressed='true'] {
+  background: var(--ink);
+  color: var(--ground);
+}
+
+#sw button i {
+  width: 28px;
+  height: 28px;
+  background: var(--c);
+  display: inline-block;
+  flex: none;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.22);
+  clip-path: polygon(7px 0, 100% 0, 100% calc(100% - 7px), calc(100% - 7px) 100%, 0 100%, 0 7px);
+}
+
+/* Desktop Scroll Rail & Motion Pause */
+#rail {
+  position: fixed;
+  right: clamp(10px, 1.5vw, 22px);
+  top: 50%;
+  transform: translateY(-50%);
+  width: 2px;
+  height: 112px;
+  background: rgba(238, 243, 255, 0.16);
+  z-index: 25;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+
+.lock #rail {
+  opacity: 0;
+}
+
+#rail-fill {
+  width: 100%;
+  height: 100%;
+  background: var(--ink);
+  transform-origin: top center;
+  transform: scaleY(0);
+}
+
+#pause-motion {
+  position: fixed;
+  right: var(--m);
+  bottom: 16px;
+  z-index: 24;
+  padding: 5px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--soft);
+  background: rgba(5, 7, 12, 0.72);
+  clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.22s ease, background-color 0.16s ease;
+}
+
+#pause-motion.visible {
+  opacity: 0.78;
+  pointer-events: auto;
+}
+
+#pause-motion:hover {
+  opacity: 1;
+  background: var(--surface-hi);
+}
+
+.tall #pause-motion {
+  display: none;
+}
+
+/* Preloader Veil */
+#veil {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  background: var(--ground);
+  transition: opacity 0.35s ease, visibility 0.35s ease;
+}
+
+#veil b {
+  font-family: 'Archivo', sans-serif;
+  font-weight: 800;
+  font-stretch: 122%;
+  letter-spacing: 0.16em;
+  font-size: clamp(18px, 2vw, 24px);
+}
+
+#veil-bar {
+  width: 132px;
+  height: 2px;
+  background: rgba(238, 243, 255, 0.16);
+  overflow: hidden;
+}
+
+#veil-fill {
+  height: 100%;
+  width: 100%;
+  background: var(--ink);
+  transform-origin: left center;
+  transform: scaleX(0.08);
+  transition: transform 0.2s ease-out;
+}
+
+#veil.off {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* =====================================================================
+ * MOBILE PORTRAIT (.tall) & COMPACT VIEWPORT (<= 760px)
+ * Matches Blackline's bold portrait framing & zero-jank ergonomics
+ * ===================================================================== */
+@media (max-width: 760px) {
+  #nav a.l {
+    display: none;
+  }
+
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+
+  #sw {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: min(100%, 344px);
+    gap: 8px;
+  }
+
+  #sw button {
+    font-size: 14px;
+    padding: 0.52em 0.8em 0.52em 0.52em;
+  }
+
+  #sw button i {
+    width: 24px;
+    height: 24px;
+  }
+
+  #rail {
+    display: none;
+  }
+}
+
+.tall .cue {
+  left: var(--m);
+  right: var(--m);
+  width: calc(100vw - 2 * var(--m));
+  top: auto;
+  bottom: max(env(safe-area-inset-bottom, 0px), clamp(26px, 4.8vh, 56px));
+  margin-left: 0;
+  text-align: left;
+}
+
+.tall .cue[data-pos='mid'],
+.tall .cue[data-pos='top'] {
+  top: auto;
+  left: var(--m);
+  margin-left: 0;
+  text-align: left;
+  transform: translate3d(0, 0, 0);
+}
+
+.tall #c-light {
+  top: 44%;
+  bottom: auto;
+  text-align: center;
+  transform: translate3d(0, -50%, 0);
+}
+
+.tall .cue h1 {
+  font-size: clamp(36px, 10.2vw, 56px);
+  line-height: 1.06;
+}
+
+.tall .cue h2 {
+  font-size: clamp(30px, 8.4vw, 46px);
+  line-height: 1.08;
+}
+
+.tall #c-light h2 {
+  font-size: clamp(36px, 10vw, 58px);
+}
+
+.tall .cue p {
+  font-size: 15px;
+  line-height: 1.56;
+  margin-top: 0.78em;
+}
+
+.tall .row {
+  gap: 18px;
+  margin-top: 1.35em;
+}
+
+.tall #c-end p {
+  display: none;
+}
+
+.tall .contact-stack {
+  margin-top: 1.05em;
+  max-width: none;
+}
+
+/* Portrait hotspot chips sit right below bike & car matching Blackline mobile */
+.tall #hmoto {
+  left: 5%;
+  top: 38%;
+  width: 40%;
+  height: 20%;
+  justify-content: flex-start;
+  padding-left: 4px;
+}
+
+.tall #hcoche {
+  left: 48%;
+  top: 38%;
+  width: 47%;
+  height: 20%;
+}
+
+.tall .chip {
+  font-size: 13px;
+  padding: 0.64em 0.98em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn,
+  .hot,
+  .chip,
+  #bay,
+  #out,
+  #nav,
+  #veil {
+    transition-duration: 0.12s;
+  }
+
+  .btn:hover,
+  .hot:hover .chip,
+  #sw button:hover {
+    transform: none;
+  }
+}

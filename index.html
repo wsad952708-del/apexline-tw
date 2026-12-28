@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#05070c" />
+    <title>APEXLINE — 旗艦汽車美容・陶瓷鍍膜・改色包膜工坊</title>
+    <meta
+      name="description"
+      content="專為性能車與重機打造的極致手工洗護、漆面校正、長效陶瓷鍍膜與全車改色包膜工坊。"
+    />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112..125,700..800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="preload"
+      as="image"
+      href="media/stills/kf1_dirty.webp?v5"
+      type="image/webp"
+      fetchpriority="high"
+      media="(min-aspect-ratio: 1/1)"
+    />
+    <link
+      rel="preload"
+      as="image"
+      href="media/stills/kf1_dirty_m.webp?v5"
+      type="image/webp"
+      fetchpriority="high"
+      media="(max-aspect-ratio: 1/1)"
+    />
+    <link rel="stylesheet" href="styles.css?v5" />
+  </head>
+  <body>
+    <div id="probe" aria-hidden="true"></div>
+
+    <!-- Preloader Veil -->
+    <div id="veil" aria-hidden="true">
+      <b data-cfg="brand">APEXLINE</b>
+      <div id="veil-bar"><div id="veil-fill"></div></div>
+    </div>
+
+    <!-- Fixed Single-Viewport Stage (Zero CSS mask-image on Mobile -> 100% iOS Safari Safe!) -->
+    <div id="view">
+      <!-- Steel-truss ceiling extension shown cleanly on Mobile Wrap / End / Bay -->
+      <img
+        id="pl-ceil"
+        src="media/stills/pl_ceiling.webp?v5"
+        alt=""
+        width="720"
+        height="420"
+        decoding="async"
+        aria-hidden="true"
+      />
+
+      <div id="stage">
+        <div id="fx">
+          <canvas id="film" width="800" height="450" aria-hidden="true"></canvas>
+          <video
+            id="lp-hero"
+            muted
+            playsinline
+            loop
+            preload="none"
+            poster="media/stills/kf4_wrap_hero.webp?v5"
+            aria-hidden="true"
+          ></video>
+          <img
+            id="st-start"
+            class="st-img on"
+            src="media/stills/kf1_dirty_m.webp?v5"
+            alt="白色雙門性能跑車與重機進入美容工坊前實拍"
+            width="1280"
+            height="720"
+            fetchpriority="high"
+            decoding="async"
+          />
+          <img
+            id="st-base"
+            class="st-img"
+            src="media/stills/car_0_blue_m.webp?v5"
+            alt=""
+            width="1280"
+            height="720"
+            fetchpriority="low"
+            decoding="async"
+          />
+          <img
+            id="st-a"
+            class="st-img"
+            alt=""
+            width="1280"
+            height="720"
+            fetchpriority="low"
+            decoding="async"
+          />
+          <img
+            id="st-b"
+            class="st-img"
+            alt=""
+            width="1280"
+            height="720"
+            fetchpriority="low"
+            decoding="async"
+          />
+          <div id="bar" aria-hidden="true"></div>
+          <!-- Soft edge blend overlay (plain CSS gradient, NEVER mask-image!) -->
+          <div id="fx-edge" aria-hidden="true"></div>
+        </div>
+      </div>
+
+      <!-- Full-Viewport Ice-White Light Flash -->
+      <div id="flash" aria-hidden="true"></div>
+    </div>
+
+    <!-- Readability Scrims -->
+    <div id="shadeL" aria-hidden="true"></div>
+    <div id="shadeB" aria-hidden="true"></div>
+
+    <!-- Scroll Progress Rail (Desktop) -->
+    <div id="rail" aria-hidden="true"><div id="rail-fill"></div></div>
+
+    <!-- Accessible Pause Control (Desktop Video) -->
+    <button id="pause-motion" type="button" aria-label="暫停背景動態煙霧">暫停背景動態</button>
+
+    <!-- Fixed Top Navigation -->
+    <header id="nav">
+      <a class="mark" href="#top" data-go="top" data-cfg="brand">APEXLINE</a>
+      <nav class="nav-right" aria-label="主要導覽">
+        <a class="l" href="#detailing" data-go="wash" data-cfg="nav.detailing">精緻洗護</a>
+        <a class="l" href="#coating" data-go="coat" data-cfg="nav.coating">漆面鍍膜</a>
+        <a class="l" href="#wraps" data-go="wrap" data-cfg="nav.wraps">改色包膜</a>
+        <a class="btn s" href="#contact" data-go="book" data-cfg="nav.cta">LINE 預約</a>
+      </nav>
+    </header>
+
+    <!-- Interactive Vehicle Hotspots (Active on #c-wrap) -->
+    <div id="hots" aria-label="車款改色預覽捷徑">
+      <button id="hmoto" class="hot" type="button" data-veh="bike">
+        <span class="chip">
+          <span class="chip-dot" aria-hidden="true"></span>
+          <span data-cfg="cues.wrap.bikeHotspot">重機改色預覽</span>
+        </span>
+      </button>
+      <button id="hcoche" class="hot" type="button" data-veh="car">
+        <span class="chip">
+          <span class="chip-dot" aria-hidden="true"></span>
+          <span data-cfg="cues.wrap.carHotspot">跑車改色預覽</span>
+        </span>
+      </button>
+    </div>
+
+    <!-- Interactive Wrap Bay Overlay -->
+    <button id="out" class="btn s" type="button" data-cfg="bay.backBtn">← 返回車庫</button>
+    <section id="bay" aria-label="互動改色包膜預覽">
+      <p id="tip" data-cfg="bay.tipDefault">左右拖曳 360° 旋轉檢視・四色改色皆支援全角度旋轉</p>
+      <h2 id="bay-h" data-cfg="bay.carHeading">選擇跑車改色膜</h2>
+      <div id="sw" role="group" aria-label="包膜顏色選擇"></div>
+    </section>
+
+    <!-- 8 Scrollytelling Cue Overlays -->
+    <main>
+      <section id="c-hero" class="cue live" data-pos="mid">
+        <h1 data-cfg="cues.hero.h1">比交車那天，
+更耀眼。</h1>
+        <p data-cfg="cues.hero.p">
+          APEXLINE 是專為超跑與重機打造的極致美容與包膜工坊。純手工洗護、漆面鏡面校正、長效鍍膜，或是換上全新車色。
+        </p>
+        <div class="row">
+          <button id="cleanit" class="btn big" type="button" data-go="wash" data-cfg="cues.hero.primaryBtn">
+            開始淨化
+          </button>
+          <a class="link" href="#contact" data-go="book" data-cfg="cues.hero.secondaryLink">LINE / 電話預約</a>
+        </div>
+      </section>
+
+      <section id="c-wash" class="cue" data-pos="mid">
+        <h2 data-cfg="cues.wash.h2">純手洗。
+只用頂級羊毛手套。</h2>
+        <p data-cfg="cues.wash.p">
+          高壓濃密雪泡先軟化並帶走砂礫，在任何器具接觸漆面之前先隔絕刮痕。嚴格執行兩桶水工法，輪框、輪拱與門縫皆獨立專用器具。
+        </p>
+      </section>
+
+      <section id="c-polish" class="cue" data-pos="mid">
+        <h2 data-cfg="cues.polish.h2">再把漆面，
+拋回鏡面平整。</h2>
+        <p data-cfg="cues.polish.p">
+          太陽紋與洗車細紋藏在金油層表層。我們分階段以精密拋光機逐步校正，直到頂棚燈管在鈑件上反射出筆直銳利的線條。
+        </p>
+      </section>
+
+      <section id="c-bike" class="cue" data-pos="mid">
+        <h2 data-cfg="cues.bike.h2">重機，
+同樣規格對待。</h2>
+        <p data-cfg="cues.bike.p">
+          整流罩、油箱、鍛造輪框到鏈條側邊。比照超跑級美容流程，搭配專屬細節刷具逐寸雕琢。
+        </p>
+      </section>
+
+      <section id="c-coat" class="cue" data-pos="mid">
+        <h2 data-cfg="cues.coat.h2">陶瓷鍍膜，
+鎖住剛完工的光澤。</h2>
+        <p data-cfg="cues.coat.p">
+          在校正完成的漆面與燈殼覆上高硬度滑順保護層。雨水凝結成珠快速滑落，髒污難以附著，日後保養洗車更輕鬆。
+        </p>
+      </section>
+
+      <section id="c-light" class="cue" data-pos="mid">
+        <h2 data-cfg="cues.light.h2">或者，
+直接換種車色。</h2>
+      </section>
+
+      <section id="c-wrap" class="cue" data-pos="top">
+        <h2 data-cfg="cues.wrap.h2">同台愛車，全新氣場。</h2>
+        <p data-cfg="cues.wrap.p">
+          頂級鑄造級改色膜完整包覆每片烤漆鈑件，日後想回歸原廠漆面也能無殘膠撕除。點選下方車款，立即互動預覽換色。
+        </p>
+      </section>
+
+      <section id="c-end" class="cue" data-pos="mid">
+        <h2 data-cfg="cues.end.h2">把愛車交給我們。</h2>
+        <p data-cfg="cues.end.p">
+          直接傳送愛車車型與想施作項目，專人即時回覆透明報價與最近可預約時段。
+        </p>
+
+        <div class="contact-stack">
+          <a
+            id="btn-line"
+            class="btn big line-cta"
+            href="https://line.me/ti/p/@apexline_tw"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path
+                d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.282.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"
+              />
+            </svg>
+            <span data-cfg="contact.lineBtnText">LINE 官方線上詢價</span>
+          </a>
+
+          <div class="contact-grid">
+            <a id="btn-phone" class="btn phone-cta" href="tel:+886227988866">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <path
+                  d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"
+                />
+              </svg>
+              <span id="phone-label">02-2798-8866</span>
+            </a>
+
+            <button id="btn-copy-line" class="btn ghost-cta" type="button">
+              <span>複製 LINE ID</span>
+            </button>
+          </div>
+
+          <div class="contact-meta">
+            <span id="meta-line-id">LINE ID：@apexline_tw</span>
+            <span id="meta-hours">週一至週六 10:00 – 20:00</span>
+          </div>
+          <div class="contact-meta">
+            <span id="meta-address">台北市內湖區瑞光路 188 號（採全預約制）</span>
+          </div>
+        </div>
+
+        <small id="demo" role="status" data-cfg="contact.footnote">
+          APEXLINE 台灣旗艦工坊範本・文案、車圖與 LINE／電話皆可於 config.js 自由替換。
+        </small>
+      </section>
+    </main>
+
+    <div id="track" aria-hidden="true"></div>
+
+    <script src="config.js?v5"></script>
+    <script type="module" src="app.js?v5"></script>
+  </body>
+</html>
